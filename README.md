@@ -4,7 +4,7 @@ A standalone, interactive Lovelace card for visualizing the refrigerant circuit 
 
 Tested on NIBE S2125-8 + VVM S320 with NIBE Local REST API sensors. Other models and Modbus integrations can be mapped to equivalent entities.
 
-![English preview with illustrative readings](docs/preview.svg)
+![English preview with illustrative readings](docs/preview-en.svg)
 
 *Preview uses sample data, not a live installation.*
 
