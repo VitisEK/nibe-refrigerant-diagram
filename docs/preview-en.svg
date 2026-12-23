@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="510" viewBox="0 0 680 510"><style>
+        
+        ha-card{padding:16px 14px 12px;box-sizing:border-box;overflow:hidden}
+        header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 8px}
+        h2{font-size:clamp(16px,2.1vw,20px);line-height:1.3;margin:0;font-weight:600}
+        .status{font-size:12px;padding:5px 10px;border-radius:20px;white-space:nowrap;background:#30343a;border:1px solid var(--divider-color);color:#f1f3f5}
+        .status.active{color:var(--success-color,#65bd78)}
+        
+        #diagram text{font-family:Arial,sans-serif;text-anchor:middle;fill:#f1f3f5;font-variant-numeric:tabular-nums}
+        .label{font-weight:600;font-size:19px}.metric{font-size:24px;font-weight:600}.sub{font-size:16px;fill:#bac0c8}.pipevalue{font-size:20px;font-weight:600}.pipehint{font-size:13px;fill:#bac0c8}#diagram .cold{fill:#4b9dff}#diagram .hot{fill:#f16b64}
+        .component{fill:#30343a;stroke:#535b65;stroke-width:1.6}.component.coldbox{stroke:#4b9dff}.component.hotbox{stroke:#f16b64}
+        .pipe{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.legend{margin:8px 4px 0;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#bac0c8}.legend span{display:inline-flex;align-items:center;gap:5px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px}.note{font-size:12px;line-height:1.45;color:#bac0c8;margin:8px 4px 0}
+        .interactive{cursor:pointer;outline:none}.interactive:focus-visible .component{stroke:#4b9dff;stroke-width:3}
+      text{font-family:Arial,sans-serif}</style><rect x="1" y="1" width="678" height="508" rx="14" fill="#202327" stroke="#42474f"/><text x="20" y="33" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#f1f3f5">Refrigerant circuit</text><text x="660" y="33" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#65bd78">Heating &#183; demo data</text><svg id="diagram" x="20" y="44" width="640" height="426" viewBox="0 0 640 426">
+          <defs><marker id="coldArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4b9dff"/></marker><marker id="hotArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#f16b64"/></marker></defs>
+          <g opacity="1">
+            <path class="pipe" stroke="#4b9dff" d="M111 173 V70 H211" marker-end="url(#coldArrow)"/>
+            <path class="pipe" stroke="#f16b64" d="M429 70 H529 V164" marker-end="url(#hotArrow)"/>
+            <path class="pipe" stroke="#f16b64" d="M529 281 V375 H439" marker-end="url(#hotArrow)"/>
+            <path class="pipe" stroke="#4b9dff" d="M211 375 H111 V290" marker-end="url(#coldArrow)"/>
+          </g>
+          <g class="interactive" tabindex="0" role="button" aria-label="Compressor" data-key="frequency">
+            <rect class="component" x="211" y="24" width="218" height="90" rx="13"/>
+            <text class="label" x="320" y="52">Compressor</text>
+            <text class="metric" x="320" y="82">52 Hz &#183; 4.5 A</text>
+            <text class="sub" x="320" y="103">Frequency and current</text>
+          </g>
+          <g class="interactive" tabindex="0" role="button" aria-label="Evaporating temperature (&#176;C)" data-key="evap">
+            <rect class="component coldbox" x="12" y="173" width="198" height="108" rx="13"/>
+            <text class="label" x="111" y="201">Evaporator</text>
+            <text class="metric cold" x="111" y="234">-3.2 &#176;C</text>
+            <text class="sub" x="111" y="258">Air 3.9 &#176;C</text>
+          </g>
+          <g class="interactive" tabindex="0" role="button" aria-label="Condensing temperature (&#176;C)" data-key="cond">
+            <rect class="component hotbox" x="430" y="173" width="198" height="108" rx="13"/>
+            <text class="label" x="529" y="201">Condenser</text>
+            <text class="metric hot" x="529" y="234">26.6 &#176;C</text>
+            <text class="sub" x="529" y="258">Water 21.8 &#8594; 26.4 &#176;C</text>
+          </g>
+          <g class="interactive" tabindex="0" role="button" aria-label="Expansion valve" data-key="eev">
+            <rect class="component" x="211" y="335" width="218" height="80" rx="13"/>
+            <text class="label" x="320" y="365">Expansion valve</text>
+            <text class="metric" x="320" y="395">EEV: 182</text>
+          </g>
+          <text class="pipehint" x="111" y="35">Suction BT17</text><text class="pipevalue cold" x="111" y="57">1.7 &#176;C</text>
+          <text class="pipehint" x="529" y="35">Discharge BT14</text><text class="pipevalue hot" x="529" y="57">43.3 &#176;C</text>
+          <text class="pipevalue hot" x="481" y="131">8.9 bar</text><text class="pipehint" x="481" y="148">BP9</text>
+          <text class="pipevalue cold" x="161" y="317">3.3 bar</text><text class="pipehint" x="161" y="334">BP8</text>
+          <text class="pipevalue hot" x="481" y="317">21.5 &#176;C</text><text class="pipehint" x="481" y="334">Liquid BT15</text>
+          <g class="interactive" data-key="superheat" role="button" tabindex="0" aria-label="Superheat">
+            <text class="label" x="320" y="203">Superheat</text>
+            <text class="metric" style="font-size:31px" x="320" y="241">4.8 K</text>
+            <text class="sub" x="320" y="264">Target 5.0 K</text>
+          </g>
+        </svg><circle cx="23" cy="483" r="5" fill="#4b9dff"/><text x="35" y="487" font-size="12" fill="#bac0c8">Low pressure</text><circle cx="135" cy="483" r="5" fill="#f16b64"/><text x="147" y="487" font-size="12" fill="#bac0c8">High pressure</text></svg>
